@@ -1,0 +1,42 @@
+<form #todoForm=ngForm (ngSubmit)="todoAdd()">
+    <div class="form-group">
+        <label for="todoItem">todoItem</label>
+        <input 
+        required
+        ngModel
+        #todoItem="ngModel"
+        name="todoItem"
+        type="text" class="form-control">
+
+        <strong *ngIf="todoItem.touched && todoItem.hasError('required')">
+            <p>this Field is required</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="isActive">isActive*</label>
+        <select 
+        required
+        ngModel
+        #isActive="ngModel"
+        name="isActive"
+        type="text" class="form-control">
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+
+        <strong *ngIf="isActive.touched && isActive.hasError('required')">
+            <p>this Field is required</p>
+        </strong>
+    </div>
+
+    <button 
+    *ngIf="!isInEDitMode"
+    [disabled]="todoForm.invalid"
+    mat-raised-button color="primary">Add button</button>
+
+    <button 
+    *ngIf="isInEDitMode"
+    (click)="onupdate()"
+    mat-raised-button color="primary">update button</button>
+</form>

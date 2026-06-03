@@ -1,0 +1,83 @@
+<form #stdForm=ngForm (ngSubmit)="OnStudentAdd()">
+    <div class="form-group">
+        <label for="fname">fname*</label>
+        <input 
+        required
+        ngModel
+        #fname="ngModel"
+        name="fname"
+        type="text" class="form-control">
+
+        <strong *ngIf="fname.touched && fname.hasError('required')">
+            <p>This is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="lname">lname*</label>
+        <input 
+        required
+        ngModel
+        #lname="ngModel"
+        name="lname"
+        type="text" class="form-control">
+
+        <strong *ngIf="lname.touched && lname.hasError('required')">
+            <p>This is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="email">email*</label>
+        <input 
+        required
+        ngModel
+        #email="ngModel"
+        name="email"
+        type="text" class="form-control">
+
+        <strong *ngIf="email.touched && email.hasError('required')">
+            <p>This is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="contact">contact*</label>
+        <input 
+        required
+        ngModel
+        #contact="ngModel"
+        name="contact"
+        type="text" class="form-control">
+
+        <strong *ngIf="contact.touched && contact.hasError('required')">
+            <p>This is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="isActive">isActive*</label>
+        <select 
+        required
+        ngModel
+        #isActive="ngModel"
+        name="isActive"
+        type="text" class="form-control">
+           <option value="true">Yes</option>
+           <option value="false">No</option>
+        </select>
+
+        <strong *ngIf="isActive.touched && isActive.hasError('required')">
+            <p>This is required field</p>
+        </strong>
+    </div>
+
+    <button 
+    *ngIf="!IsInEditMode"
+    [disabled]="stdForm.invalid"
+    mat-raised-button color="primary">Add button</button>
+    <button
+    *ngIf="IsInEditMode"
+    (click)="Onupdate()"
+     mat-raised-button color="primary" type="button">Update button</button>
+</form>
